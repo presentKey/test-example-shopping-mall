@@ -8,7 +8,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [react(), eslint({ exclude: ['/virtual:/**', 'node_modules/**'] })],
   test: {
-    globals: true,
+    globals: true, // vi.fn() -> vi 모듈을 import 하지 않아도 됨.
     environment: 'jsdom',
     setupFiles: './src/utils/test/setupTests.js',
   },
