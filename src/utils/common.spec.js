@@ -35,3 +35,59 @@ describe('pick util 단위테스트', () => {
     expect(pick(obj)).toEqual({});
   });
 });
+
+describe('debounce', () => {
+  beforeEach(() => {
+    vi.useFakeTimers(); // 타이머 모킹
+
+    // 테스트 당시의 시간에 의존하는 테스트의 경우 시간을 고정하지 않으면 테스트가 깨질 수 있다.
+    // setSystemTime으로 시간을 고정하면 일관된 환경에서 테스트 가능
+    vi.setSystemTime(new Date('2023-12-25'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers(); // 타이머 동작 초기화
+  });
+
+  // 테스트 코드는 비동기 타이머와 무관하게 동기적으로 실행
+  // -> 비동기 함수가 실행되기 전에 단언이 실행됨
+  // -> 타이머 모킹이 필요
+  it('특정 시간이 지난 후 함수가 호출된다.', () => {
+    const spy = vi.fn();
+
+    const debounceFn = debounce(spy, 300);
+
+    debounceFn();
+
+    vi.advanceTimersByTime(300); // 시간 흐름 설정
+
+    expect(spy).toHaveBeenCalled();
+  });
+
+  it('연이어 호출해도 마지막 호출 기준으로 지정된 타이머 시간이 지난 경우에만 함수가 호출된다.', () => {
+    const spy = vi.fn();
+
+    const debounceFn = debounce(spy, 300);
+
+    // 최초 호출
+    debounceFn();
+
+    // 최초 호출 후 0.2초 후 호출
+    vi.advanceTimersByTime(200);
+    debounceFn();
+
+    // 최초 호출 후 0.1초 후 호출
+    vi.advanceTimersByTime(100);
+    debounceFn();
+
+    // 최초 호출 후 0.2초 후 호출
+    vi.advanceTimersByTime(200);
+    debounceFn();
+
+    // 최초 호출 후 0.3초 후 호출
+    vi.advanceTimersByTime(300);
+    debounceFn();
+
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+});
