@@ -20,7 +20,7 @@ afterAll(() => {
   server.close();
 });
 
-vi.mock('zustand');
+vi.mock('zustand'); // __mocks__/zustand.js 파일 모킹
 
 // https://github.com/vitest-dev/vitest/issues/821
 Object.defineProperty(window, 'matchMedia', {

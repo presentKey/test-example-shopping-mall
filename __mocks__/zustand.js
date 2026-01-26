@@ -1,3 +1,4 @@
+// https://zustand.docs.pmnd.rs/guides/testing
 const { create: actualCreate } = await vi.importActual('zustand');
 import { act } from '@testing-library/react';
 
