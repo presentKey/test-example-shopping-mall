@@ -110,12 +110,12 @@ describe('로그인이 된 경우', () => {
       await user.click(logoutBtn);
     });
 
-    it('모달이 렌더링되며, 모달 내에 "로그아웃 하시겠습니까?" 텍스트가 렌더링된다.', () => {
+    it('모달이 렌더링되며, 모달 내에 "로그아웃 하시겠습니까?!" 텍스트가 렌더링된다.', () => {
       const dialog = screen.getByRole('dialog');
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       expect(
-        within(dialog).getByText('로그아웃 하시겠습니까?'),
+        within(dialog).getByText('로그아웃 하시겠습니까?!'),
       ).toBeInTheDocument();
     });
 
