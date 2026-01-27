@@ -174,43 +174,35 @@ app.post('/users', (req, res) => {
   const { users } = usersJSON;
 
   if (!password.length) {
-    return res
-      .status(400)
-      .send({
-        field: 'password',
-        errorCode: 400001,
-        message: '패스워드를 입력해주세요!',
-      });
+    return res.status(400).send({
+      field: 'password',
+      errorCode: 400001,
+      message: '패스워드를 입력해주세요!',
+    });
   }
 
   if (!name.length) {
-    return res
-      .status(400)
-      .send({
-        field: 'name',
-        errorCode: 400002,
-        message: '이메일을 입력해주세요!',
-      });
+    return res.status(400).send({
+      field: 'name',
+      errorCode: 400002,
+      message: '이메일을 입력해주세요!',
+    });
   }
 
   if (!email.length || !EMAIL_PATTERN.test(email)) {
-    return res
-      .status(400)
-      .send({
-        field: 'email',
-        errorCode: 400003,
-        message: '잘못된 이메일 양식입니다!',
-      });
+    return res.status(400).send({
+      field: 'email',
+      errorCode: 400003,
+      message: '잘못된 이메일 양식입니다!',
+    });
   }
 
   if (users.find(user => user.email === email)) {
-    return res
-      .status(400)
-      .send({
-        field: 'email',
-        errorCode: 400004,
-        message: '이미 존재하는 메일입니다!',
-      });
+    return res.status(400).send({
+      field: 'email',
+      errorCode: 400004,
+      message: '이미 존재하는 메일입니다!',
+    });
   }
 
   const newUser = { id: users.length + 1, name, email, password };
