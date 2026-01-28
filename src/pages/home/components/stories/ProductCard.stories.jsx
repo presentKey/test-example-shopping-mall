@@ -20,6 +20,7 @@ export const Default = {
 };
 
 export const LongTitle = {
+  // 동적 변경
   args: {
     product: {
       ...product,
