@@ -45,3 +45,20 @@ it('성공적으로 로그인 되었을 경우 메인 홈 페이지로 이동하
   cy.findByText('Maria').should('exist');
   cy.findByTestId('cart-icon').should('exist');
 });
+
+// custom command 적용 (commands.js)
+it.only('성공적으로 로그인 되었을 경우 메인 홈 페이지로 이동하며, 사용자 이름 "Maria"와 장바구니 아이콘이 노출된다', () => {
+  //   const username = 'maria@mail.com';
+  //   const password = '12345';
+
+  //   cy.findByLabelText('이메일').type(username);
+  //   cy.findByLabelText('비밀번호').type(password);
+  //   cy.findByLabelText('로그인').click();
+  cy.login();
+
+  //   cy.url().should('eq', `${Cypress.env('baseUrl')}/`);
+  cy.assertUrl('/');
+
+  cy.findByText('Maria').should('exist');
+  cy.findByTestId('cart-icon').should('exist');
+});
