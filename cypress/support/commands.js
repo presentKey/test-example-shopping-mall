@@ -4,6 +4,12 @@ Cypress.Commands.add('login', () => {
   const username = 'maria@mail.com';
   const password = '12345';
 
+  // 여서 테스트에서 사용할 수 있는 쿠키, local storage, session storage에 있는 정보들을 캐싱
+  // 콜백 함수 실행 전 -> 모든 도메인의 쿠키, 로컬 스토리지, 세션 스토리지 초기화
+  // 초기화 진행 후 로그인 완료 -> 세션 정보 설정
+  //
+  // session을 사용하지 않으면 테스트를 실행할 때 로그인 과정이 진행된다.
+  // -> 불필요한 api 호출과 시간 소요
   cy.session(username, () => {
     cy.visit('/login');
 
@@ -11,6 +17,7 @@ Cypress.Commands.add('login', () => {
     cy.findByLabelText('비밀번호').type(password);
     cy.findByLabelText('로그인').click();
 
+    // 캐싱하기 전에 로그인 프로세스가 완료되도록 보장하기 위해 추가
     cy.location('pathname').should('eq', '/');
   });
 
